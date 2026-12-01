@@ -232,3 +232,33 @@ else:
         print("Age: " + person["age"])
     my_person = {"name": "Salvatore", "age": "33"}
     my_function(my_person)
+    def my_function(x, y):
+        return x + y
+    result = my_function(5,3)
+    print(result)
+    def my_function():
+        return ["apple", "banana", "cherry"] #returns a list
+    fruits = my_function()
+    print(fruits)
+    print(fruits[0])
+    print(fruits[1])
+    print(fruits[2])
+    def my_function():
+        return ("apple", "banana", "cherry")  #returns a tuple
+    fruits = my_function()
+    print(fruits)
+    print(fruits[0])
+    print(fruits[1])
+    print(fruits[2])
+    def my_function(name, /): #that simbol '/', is used to specify a function can have only positional arguments
+      print("Hello,", name)
+    my_function("Salvatore")
+    def my_function(*, name): #that simbol '*', is used to specify a function can have only keyword arguments
+        print("Hello,", name)
+    my_function(name = "Salvatore")
+    def my_function(a, b, /, *, c, d): #we can also use both positional and keyword arguments in the same function 
+        return a + b + c + d
+    result = my_function(1, 2, c = 3, d = 4)
+    print(result)
+
+    
