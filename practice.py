@@ -260,5 +260,98 @@ else:
         return a + b + c + d
     result = my_function(1, 2, c = 3, d = 4)
     print(result)
+    def my_function(*children): #the asterisk '*' is used to specify a function can have an arbitrary number of arguments
+        print("The youngest child is " + children[0])
+        print(type(children))
+    my_function("Salvatore", "Carmine", "Massimiliano")
+    def my_function(greeting, *names):
+       for name in names:
+          print(greeting, name)
+    my_function("Hello", "Salvatore", "Carmine", "Massimiliano")
+    def my_function(*numbers):
+        total = 0
+        for num in numbers:
+            total += num
+        return total
+    result = my_function(1, 2, 3, 4, 5)
+    print(result)
+    def my_function(*numbers):
+        if len(numbers) == 0:
+            return None
+        max_num =numbers[0]
+        for num in numbers:
+            if num > max_num:
+                max_num = num
+        return max_num
+    result = my_function(20, 10, 40, 30)
+    print(result)
+    def my_function(**man): #the double asterisk '**' is used to specify a function can have an arbitrary number of keyword srguments
+       print("His last name is " + man["lname"])
+       print(type(man))
+    my_function(fname = "Salvatore", lname = "Coraggio")
+    def my_function(**aboutMe):
+        print("Name:", aboutMe["name"])
+        print("Age:", aboutMe["age"])
+        print("Country:", aboutMe["country"])
+    my_function(name = "Salvatore", age = 33, country = "Italy")
+    def my_function(username, **details):
+        print("Username:", username)
+        print("Additional details:")
+        for key, value in details.items():
+            print(key + ":", value)
+    my_function("Salvatore", age = 33, country = "Italy", occupation = "Programmer")
+    def my_function(name, *otherNames, **details):
+        print("Name:", name)
+        print("Other Names:", otherNames)
+        print("Details:", details)
+    my_function("Salvatore", "Coraggio", "Il Grande", age = 33, country = "Italy")
+    def my_function(a, b, c):
+        return a + b + c
+    numbers = [1, 2, 3]
+    result = my_function(*numbers)
+    print(result)
+    def my_function(fname, lname):
+        print("Hello", fname, lname)
+    person = {"fname": "Salvatore", "lname": "Coraggio"}
+    my_function(**person)
+    x = 500
+    def my_function():
+        print(x)
+    my_function()
+    print(x)
+    x = 20
+    def my_function():
+        x = 30
+        print(x)
+    my_function()
+    print(x)
+    def my_function():
+        global x
+        x = 30
+    my_function()
+    print(x)
+    x = 30
+    def my_function():
+        global x
+        x = 40
+    my_function()
+    print(x)
+    def my_function1():
+        x = "Salvatore"
+        def my_function2():
+            nonlocal x
+            x = "Joao"
+        my_function2()
+        return x
+    print(my_function1())
 
-    
+    x = 10
+    def outer():
+        x = 20
+        def inner():
+            x = 30
+            print("Inner:", x)
+        inner()
+        print("Outer:", x)
+    outer()
+    print("Global:", x)
